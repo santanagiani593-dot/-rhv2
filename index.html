@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Révision RHRT30300 — Gestion du personnel</title>
+<meta name="claude:search" content="Jeu de révision à choix multiples pour l’examen final RHRT30300 (Gestion du personnel, HEC Montréal). On associe définitions, distinctions et acronymes aux bons termes, avec série de bonnes réponses et reprise des erreurs. Ressemble à des cartes de révision ou un quiz.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f1ec;--card:#fffdf8;--ink:#14213d;--mute:#5b6479;--line:#d9d4c7;--acc:#1d4ed8;--ok:#177245;--okbg:#dff3e7;--ko:#b3261e;--kobg:#fbe3e0}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--card:#16203a;--ink:#eef1f8;--mute:#9aa6c2;--line:#2b3859;--acc:#7aa2ff;--ok:#5fd394;--okbg:#12382a;--ko:#ff8f86;--kobg:#431c1a}}
+:root[data-theme="dark"]{--bg:#0e1424;--card:#16203a;--ink:#eef1f8;--mute:#9aa6c2;--line:#2b3859;--acc:#7aa2ff;--ok:#5fd394;--okbg:#12382a;--ko:#ff8f86;--kobg:#431c1a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding:20px 14px 40px}
+main{max-width:680px;margin:0 auto}
+h1{font:700 1.7rem/1.15 Georgia,"Iowan Old Style",serif;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:6px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:14px 0}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;text-align:left}
+button:hover:not(:disabled){border-color:var(--acc)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mode b{display:block;font-size:1.02rem}.mode span{color:var(--mute);font-size:.88rem}
+.hud{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;color:var(--mute);margin-bottom:10px}
+.hud strong{color:var(--ink)}
+.bar{display:flex;gap:4px;margin-bottom:16px}
+.bar i{flex:1;height:7px;border-radius:4px;background:var(--line)}
+.bar i.y{background:var(--ok)}.bar i.n{background:var(--ko)}.bar i.c{background:var(--acc)}
+.tag{font-size:.85rem;color:var(--acc);font-weight:600;margin-bottom:8px}
+.q{font:1.2rem/1.45 Georgia,"Iowan Old Style",serif;margin-bottom:16px}
+.ch{display:grid;gap:9px}
+.ch button{display:flex;gap:10px;align-items:baseline}
+.ch kbd{font:600 .78rem system-ui;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:0 6px}
+.ch button.ok{background:var(--okbg);border-color:var(--ok)}
+.ch button.ko{background:var(--kobg);border-color:var(--ko)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:.95rem;background:var(--bg);border:1px solid var(--line)}
+.fb.ok{border-color:var(--ok)}.fb.ko{border-color:var(--ko)}
+.go{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:600;margin-top:14px;text-align:center}
+.big{font:700 3rem/1 Georgia,serif;margin:6px 0}
+ul{padding-left:18px;margin:10px 0}li{margin:4px 0}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Révision RHRT30300</h1>
+<p class="sub">Gestion du personnel · Examen final · 10 questions par série</p>
+
+<section id="menu" class="card">
+  <label for="th" class="sub" style="display:block;margin:0 0 6px">Thème (pour les définitions)</label>
+  <select id="th"></select>
+  <div class="modes">
+    <button class="mode" data-m="def"><b>Définitions</b><span>Trouve le terme qui correspond</span></button>
+    <button class="mode" data-m="dis"><b>Distinctions</b><span>Motivation ou mobilisation ? Les 35 paires du cours</span></button>
+    <button class="mode" data-m="acr"><b>Acronymes</b><span>LSST, BARS, ITEM, STAR…</span></button>
+    <button class="mode" data-m="mix"><b>Mélange</b><span>Un peu de tout, comme à l’examen</span></button>
+  </div>
+  <p class="sub" style="margin:0">Raccourcis : touches 1 à 4 pour répondre, Entrée pour continuer.</p>
+</section>
+
+<section id="game" class="card hide">
+  <div class="hud"><span>Score <strong id="sc">0</strong></span><span>Série <strong id="st">0</strong></span><span id="pg"></span></div>
+  <div class="bar" id="bar"></div>
+  <div class="tag" id="tag"></div>
+  <div class="q" id="q"></div>
+  <div class="ch" id="ch"></div>
+  <div class="fb hide" id="fb"></div>
+  <button class="go hide" id="nx">Question suivante</button>
+</section>
+
+<section id="end" class="card hide">
+  <div class="tag">Série terminée</div>
+  <div class="big" id="fs"></div>
+  <p id="fa" class="sub"></p>
+  <div id="ms"></div>
+  <div class="row">
+    <button class="go" id="rp">Rejouer les erreurs</button>
+    <button class="go" id="rm" style="background:var(--card);color:var(--ink);border-color:var(--line)">Retour au menu</button>
+  </div>
+</section>
+</main>
+
+<script>
+const TH=["Tous les thèmes","1 · Qu’est-ce que la GRH ?","2 · Cadre légal","3 · Milieu syndiqué","4 · Planification et recrutement","5 · Sélection et intégration","6 · Rémunération","7 · Compétences","8 · Performance","9 · Employés difficiles","10 · Santé au travail","11 · Conflits","12 · Mesurer l’efficacité"];
+const PG=["Motivation = énergie individuelle ; mobilisation = engagement collectif durable.","Congédiement = motif personnel ; licenciement = économique ou technique ; démission = départ du salarié.","Le permanent vient de la centrale ; le délégué est un collègue élu. Expirer la convention n’autorise pas automatiquement un lock-out.","Un diplôme est un indicateur possible, pas une compétence.","Recrutement = attirer ; sélection = choisir ; accueil = arrivée ; intégration = adaptation progressive.","Évaluation des emplois = valeur du poste ; évaluation de la performance = contribution de la personne.","Jamais appris = besoin de formation ; connaît mais n’applique pas = besoin de compétence.","L’entretien annuel n’est qu’une étape : soutien et rétroaction sont continus.","Difficulté = généralement temporaire, bonne foi ; difficile = comportements persistants. La gradation n’est pas automatique.","LSST = prévention ; LATMP = réparation et indemnisation.","Compromis = concessions réciproques ; collaboration = besoins réels satisfaits.","Efficacité = objectif atteint ; efficience = ressources utilisées ; impact = effet organisationnel."];
+// [thème, terme, définition]
+const D=[
+[1,"GRH","Ensemble coordonné de pratiques pour attirer, retenir, développer et mobiliser les employés."],
+[1,"Motivation","Énergie individuelle qui pousse une personne vers un objectif personnel ou prescrit."],
+[1,"Mobilisation","Engagement collectif et durable qui se traduit par des comportements allant au-delà des obligations habituelles."],
+[1,"Modèle de Le Louarn","Explique comment les activités RH contribuent, étape par étape, au succès organisationnel."],
+[1,"Modèle de Tremblay et Simard","Insiste sur la cohérence des leviers de mobilisation avec la mission, la vision, les objectifs et les valeurs."],
+[1,"Résultat RH","Effet d’une pratique RH sur les employés, comme l’engagement ou l’assiduité."],
+[1,"Résultat organisationnel","Effet sur le fonctionnement ou la performance de l’organisation."],
+[1,"Professionnel RH","Spécialiste qui fournit conseils, outils et soutien aux gestionnaires."],
+[1,"Gestionnaire de premier niveau","Responsable de l’encadrement et de la gestion quotidienne des employés."],
+[2,"LNT","Loi établissant les conditions minimales de travail applicables."],
+[2,"Ordre public","Caractère impératif d’une règle : une entente privée moins favorable n’y déroge pas."],
+[2,"Lien de subordination","Pouvoir de direction et de contrôle de l’employeur sur le travail du salarié."],
+[2,"Travailleur autonome","Organise son travail avec plus d’autonomie et assume généralement un risque d’affaires."],
+[2,"Discrimination","Distinction ou exclusion fondée sur un motif protégé, qui porte atteinte au droit à l’égalité."],
+[2,"Exigence professionnelle justifiée","Exigence liée à l’emploi qui peut justifier, sous conditions, une distinction autrement discriminatoire."],
+[2,"Congédiement","Fin d’emploi décidée par l’employeur pour un motif lié à la personne du salarié."],
+[2,"Licenciement","Fin d’emploi décidée par l’employeur pour un motif économique ou technique, par exemple l’abolition d’un poste."],
+[2,"Démission","Fin d’emploi à l’initiative du salarié."],
+[3,"Accréditation","Reconnaissance légale du syndicat comme représentant d’un groupe de salariés."],
+[3,"Entrave à la syndicalisation","Intervention qui nuit à la liberté d’association, notamment par des menaces ou des promesses conditionnelles."],
+[3,"Convention collective","Entente négociée entre syndicat et employeur qui encadre les conditions collectives de travail."],
+[3,"Permanent syndical","Personne habituellement employée par une centrale ou un syndicat national pour apporter une expertise syndicale."],
+[3,"Délégué syndical","Salarié de l’entreprise élu par ses pairs pour les représenter au quotidien."],
+[3,"Grief","Mésentente sur l’interprétation ou l’application de la convention collective."],
+[3,"Grève","Arrêt concerté du travail à l’initiative des salariés."],
+[3,"Lock-out","Refus de fournir du travail aux salariés, utilisé comme moyen de pression par l’employeur."],
+[3,"Conciliation","Intervention d’un tiers qui aide les parties à parvenir à une entente."],
+[3,"Arbitrage de grief","Un arbitre tranche un différend relatif à la convention collective."],
+[4,"Dotation","Ensemble des activités visant à pourvoir les emplois de l’organisation."],
+[4,"Recrutement","Processus visant à attirer un bassin de candidats qualifiés."],
+[4,"Planification quantitative","Détermine le nombre d’employés nécessaires et disponibles."],
+[4,"Planification qualitative","Détermine les caractéristiques des emplois et les compétences requises."],
+[4,"Action de réconciliation","Mesure qui réduit l’écart entre les besoins et les disponibilités."],
+[4,"Description de poste","Document qui présente les tâches et responsabilités d’un emploi."],
+[4,"Profil de compétences","Ensemble des compétences nécessaires pour occuper un emploi."],
+[4,"Indicateur de compétence","Élément qui permet d’apprécier une compétence, comme un diplôme ou une expérience pertinente."],
+[4,"Critère obligatoire","Compétence requise dès l’entrée en fonction, utilisée pour évaluer les candidatures."],
+[4,"Critère éventuel","Compétence qui constitue un atout sans être une exigence incontournable."],
+[4,"Déficit de personnel","Situation où les besoins dépassent les disponibilités."],
+[4,"Surplus de personnel","Situation où les disponibilités dépassent les besoins."],
+[5,"Présélection","Premier filtrage des candidatures à partir des critères établis."],
+[5,"Sélection","Évaluation des candidats pour déterminer leur adéquation avec le poste."],
+[5,"Question comportementale","Porte sur une expérience passée pour évaluer les comportements du candidat."],
+[5,"Question situationnelle","Demande au candidat comment il agirait dans une situation hypothétique."],
+[5,"Méthode STAR","Situation, Tâche, Actions, Résultat : structure de réponse à une question comportementale."],
+[5,"Test de performance","Évalue la capacité à réaliser concrètement une tâche."],
+[5,"Test de connaissances","Mesure les connaissances théoriques du candidat."],
+[5,"Accueil","Activités préparées avant l’arrivée du nouvel employé et réalisées notamment lors de sa première journée."],
+[5,"Intégration","Adaptation du nouvel employé pendant les semaines et mois qui suivent son arrivée."],
+[6,"Rémunération globale","Ensemble des composantes directes et indirectes offertes en contrepartie du travail."],
+[6,"Rémunération indirecte","Avantages sociaux, heures chômées payées et services aux employés."],
+[6,"Équité interne","Cohérence des salaires entre les emplois d’une même organisation selon leur valeur relative."],
+[6,"Équité externe","Cohérence des salaires avec ceux offerts sur le marché du travail."],
+[6,"Équité individuelle","Les différences de rémunération entre personnes sont justes, notamment selon leur contribution."],
+[6,"Équité collective","Rémunération équitable par rapport à la contribution ou aux résultats du collectif."],
+[6,"Équité salariale (légale)","Rémunération égale pour des emplois de valeur équivalente à prédominance féminine et masculine."],
+[6,"Méthode des points et facteurs","Évalue les emplois à partir de facteurs pondérés auxquels on attribue des points."],
+[6,"Rémunération variable","Montant qui dépend de résultats ou de critères déterminés."],
+[7,"Compétence","Capacité de mobiliser et d’appliquer ses acquis dans une situation de travail."],
+[7,"Obsolescence des compétences","Diminution progressive de la pertinence des compétences acquises."],
+[7,"Syndrome du crocodile","Écart grandissant entre les exigences des emplois et la valeur des compétences acquises."],
+[7,"Besoin de formation","Besoin d’acquérir de nouvelles connaissances ou de nouveaux savoir-faire."],
+[7,"Besoin de compétence","L’employé sait, mais doit mobiliser et appliquer efficacement ses acquis au travail."],
+[7,"Transfert des apprentissages","Application, dans le travail réel, des connaissances et compétences acquises."],
+[7,"Coaching","Accompagnement ciblé pour développer une capacité ou améliorer la performance."],
+[7,"Mentorat","Accompagnement qui favorise le développement par le partage d’expérience."],
+[8,"Gestion de la performance","Processus continu qui aligne et améliore la contribution des employés selon les objectifs de l’organisation."],
+[8,"Objectif SMART","Spécifique, mesurable, atteignable, réaliste et temporel."],
+[8,"BARS","Échelle qui ancre dans des comportements décrits les différents niveaux de performance."],
+[8,"BOS","Échelle qui mesure la fréquence d’apparition d’un comportement observé."],
+[8,"MBO","Évaluation par objectifs, fondée sur l’atteinte de résultats déterminés à l’avance."],
+[8,"Rétroaction constructive","Information orientée vers l’amélioration, fondée sur des observations pertinentes."],
+[8,"Écart de performance","Différence entre la performance attendue et la performance observée."],
+[9,"Employé en difficulté","Vit généralement un problème temporaire, fait preuve de bonne foi et a besoin de soutien."],
+[9,"Employé difficile","Présente des comportements problématiques persistants qui perturbent le fonctionnement de l’équipe."],
+[9,"Gradation des sanctions","Application progressive des mesures disciplinaires, adaptée à la situation."],
+[9,"Plan d’action correctif","Objectifs, mesures et suivis visant à corriger un comportement."],
+[9,"Documentation des faits","Collecte et consignation d’informations objectives sur les comportements problématiques."],
+[9,"Proportionnalité","Sévérité de la mesure adaptée à la gravité du manquement."],
+[9,"Récidive","Répétition d’un manquement après une intervention."],
+[10,"SST","Prévention des risques qui portent atteinte à la santé et à l’intégrité des travailleurs."],
+[10,"LSST","Loi axée principalement sur la prévention et l’élimination des dangers à la source."],
+[10,"LATMP","Loi axée principalement sur la réparation des lésions professionnelles."],
+[10,"Grille ITEM","Outil d’analyse des causes d’un problème de sécurité : Individu, Tâches, Environnement, Matériel."],
+[10,"Harcèlement psychologique","Conduite vexatoire, généralement répétée et non désirée, qui porte atteinte à la dignité ou à l’intégrité."],
+[10,"Prévention à la source","Éliminer ou contrôler le danger à son origine."],
+[10,"Danger","Source susceptible de causer un dommage."],
+[10,"Risque","Possibilité qu’un danger cause un dommage, selon sa probabilité et sa gravité."],
+[10,"Représailles","Mesures défavorables exercées contre une personne qui exerce un droit ou fait un signalement."],
+[11,"Conflit","Opposition entre des personnes ou groupes dont les intérêts, besoins ou objectifs sont perçus comme incompatibles."],
+[11,"Conflit intergroupe","Conflit qui oppose deux groupes ou services."],
+[11,"Conflit intragroupe","Conflit entre des membres d’un même groupe."],
+[11,"Position","Solution ou revendication exprimée par une partie."],
+[11,"Besoin (conflit)","Intérêt sous-jacent qui explique la position adoptée."],
+[11,"Évitement","Stratégie qui consiste à ne pas traiter directement le conflit."],
+[11,"Accommodement (conflit)","Stratégie qui privilégie les intérêts de l’autre partie."],
+[11,"Compétition","Stratégie qui privilégie ses propres intérêts."],
+[11,"Compromis","Solution fondée sur des concessions réciproques."],
+[11,"Collaboration","Solution qui satisfait le mieux possible les besoins réels des parties."],
+[12,"Indicateur RH","Mesure qui éclaire une décision concernant les ressources humaines."],
+[12,"Efficacité","Degré d’atteinte d’un objectif RH."],
+[12,"Efficience","Rapport entre les résultats obtenus et les ressources utilisées."],
+[12,"Impact","Effet des pratiques RH sur les résultats organisationnels."],
+[12,"Taux de roulement","Mesure des départs d’employés sur une période donnée."],
+[12,"Benchmark","Point de comparaison qui situe un résultat par rapport à une référence."],
+[12,"Tableau de bord RH","Ensemble organisé d’indicateurs qui facilite le suivi et la décision."],
+[12,"Théorie naïve","Explication fondée surtout sur l’intuition plutôt que sur des données."]
+];
+const DI=`Motivation|Mobilisation|Individuel / collectif
+Gestionnaire|Professionnel RH|Intervention quotidienne / expertise et soutien
+Facteur interne|Facteur externe|Organisation / environnement
+Activité RH|Résultat RH|Action / effet sur les employés
+Résultat RH|Résultat organisationnel|Employés / organisation
+LNT|Charte|Normes minimales / droits fondamentaux
+Salarié|Travailleur autonome|Subordination / autonomie
+Congédiement|Licenciement|Motif personnel / économique ou technique
+Licenciement|Démission|Employeur / salarié
+Permanent syndical|Délégué syndical|Centrale / salarié de l’entreprise
+Grève|Lock-out|Salariés / employeur
+Conciliation|Arbitrage|Aider à trouver une entente / trancher
+Recrutement|Sélection|Attirer / choisir
+Quantitatif|Qualitatif|Nombre / compétences
+Déficit|Surplus|Manque / excédent
+Description de poste|Profil de compétences|Travail / compétences requises
+Compétence|Diplôme|Capacité / indicateur possible
+Critère obligatoire|Critère éventuel|Exigence / atout
+Test de connaissances|Test de performance|Théorie / pratique
+Accueil|Intégration|Arrivée / adaptation progressive
+Rémunération directe|Rémunération indirecte|Sommes versées / avantages
+Équité interne|Équité externe|Organisation / marché
+Équité individuelle|Équité collective|Contribution individuelle / collective
+Égalité salariale|Équité salariale légale|Travail comparable / emplois de valeur équivalente
+Évaluation des emplois|Évaluation de la performance|Poste / personne
+Besoin de formation|Besoin de compétence|Acquisition / application
+Apprentissage|Transfert|Apprendre / utiliser au travail
+BARS|BOS|Qualité / fréquence
+BOS|MBO|Comportements / résultats
+Employé difficile|Employé en difficulté|Persistance / difficulté généralement temporaire
+LSST|LATMP|Prévention / réparation
+Compromis|Collaboration|Concessions / satisfaction des besoins
+Intragroupe|Intergroupe|Même groupe / groupes distincts
+Efficacité|Efficience|Objectifs atteints / ressources utilisées
+Efficacité|Impact|Objectif RH / effets organisationnels`.split("\n").map(l=>l.split("|"));
+const AC=[["GRH","Gestion des ressources humaines"],["LNT","Loi sur les normes du travail"],["CCQ","Code civil du Québec"],["SST","Santé et sécurité au travail"],["LSST","Loi sur la santé et la sécurité du travail"],["LATMP","Loi sur les accidents du travail et les maladies professionnelles"],["CNESST","Commission des normes, de l’équité, de la santé et de la sécurité du travail"],["STAR","Situation, Tâche, Actions, Résultat"],["SMART","Spécifique, Mesurable, Atteignable, Réaliste, Temporel"],["BARS","Behaviorally Anchored Rating Scale (échelle de comportement ancrée)"],["BOS","Behavioral Observation Scale (échelle d’observation de comportements)"],["MBO","Management by Objectives (gestion par objectifs)"],["ITEM","Individu, Tâches, Environnement, Matériel"],["EPI","Équipement de protection individuelle"]];
+
+const $=id=>document.getElementById(id);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const N=10;
+let Q=[],i=0,score=0,streak=0,done=false,res=[],miss=[],cur={mode:"def",th:0};
+
+$("th").innerHTML=TH.map((t,k)=>`<option value="${k}">${t}</option>`).join("");
+
+function qDef(d,pool){
+  const same=pool.filter(x=>x!==d&&x[0]===d[0]);
+  const others=sh(same).concat(sh(D.filter(x=>x!==d&&x[0]!==d[0])));
+  const opts=sh([d[1]].concat(others.slice(0,3).map(x=>x[1])));
+  return{tag:"Définition · thème "+d[0],q:d[2],opts,ans:d[1],fb:PG[d[0]-1]};
+}
+function qDis(p){
+  const parts=p[2].split(" / "),k=Math.random()<.5?0:1;
+  return{tag:"Distinction",q:"« "+parts[k]+" » : lequel des deux concepts ?",opts:sh([p[0],p[1]]),ans:p[k],fb:p[0]+" ↔ "+p[1]+" : "+parts[0]+" / "+parts[1]+"."};
+}
+function qAc(a){
+  const opts=sh([a[1]].concat(sh(AC.filter(x=>x!==a)).slice(0,3).map(x=>x[1])));
+  return{tag:"Acronyme",q:"Que signifie « "+a[0]+" » ?",opts,ans:a[1],fb:a[0]+" = "+a[1]+"."};
+}
+function build(mode,th){
+  const pool=th?D.filter(x=>x[0]===th):D;
+  const defs=()=>sh(pool).map(d=>qDef(d,pool)),dis=()=>sh(DI).map(qDis),ac=()=>sh(AC).map(qAc);
+  if(mode==="def")return defs().slice(0,N);
+  if(mode==="dis")return dis().slice(0,N);
+  if(mode==="acr")return ac().slice(0,N);
+  return sh(defs().slice(0,5).concat(dis().slice(0,3),ac().slice(0,2)));
+}
+function start(mode,th,qs){
+  cur={mode,th};Q=qs||build(mode,th);i=0;score=0;streak=0;res=[];miss=[];
+  ["menu","end"].forEach(x=>$(x).classList.add("hide"));$("game").classList.remove("hide");
+  $("sc").textContent=0;$("st").textContent=0;show();
+}
+function show(){
+  done=false;const q=Q[i];
+  $("pg").textContent=(i+1)+" / "+Q.length;
+  $("bar").innerHTML=Q.map((_,k)=>`<i class="${k<i?res[k]:k===i?"c":""}"></i>`).join("");
+  $("tag").textContent=q.tag;$("q").textContent=q.q;
+  $("ch").innerHTML="";
+  q.opts.forEach((o,k)=>{const b=document.createElement("button");const kb=document.createElement("kbd");kb.textContent=k+1;b.append(kb,document.createTextNode(o));b.onclick=()=>pick(o,b);$("ch").appendChild(b)});
+  $("fb").className="fb hide";$("nx").classList.add("hide");
+  $("nx").textContent=i+1<Q.length?"Question suivante":"Voir le résultat";
+}
+function pick(o,btn){
+  if(done)return;done=true;const q=Q[i],good=o===q.ans;
+  [...$("ch").children].forEach(b=>{const t=b.lastChild.textContent;if(t===q.ans)b.classList.add("ok");b.disabled=true});
+  if(good){streak++;score+=100+Math.min(streak-1,5)*20;res[i]="y"}
+  else{btn.classList.add("ko");streak=0;res[i]="n";miss.push(q)}
+  $("sc").textContent=score;$("st").textContent=streak;
+  const f=$("fb");f.className="fb "+(good?"ok":"ko");
+  f.textContent=(good?"Exact. ":"Réponse attendue : "+q.ans+". ")+(q.fb||"");
+  $("nx").classList.remove("hide");$("nx").focus();
+}
+function next(){
+  if(!done)return;
+  if(++i<Q.length)return show();
+  $("game").classList.add("hide");$("end").classList.remove("hide");
+  const ok=res.filter(r=>r==="y").length;
+  $("fs").textContent=score+" pts";
+  $("fa").textContent=ok+" bonne"+(ok>1?"s":"")+" réponse"+(ok>1?"s":"")+" sur "+Q.length+(ok===Q.length?" — sans faute.":".");
+  const m=$("ms");m.innerHTML="";
+  if(miss.length){const h=document.createElement("b");h.textContent="À revoir";const u=document.createElement("ul");
+    miss.forEach(q=>{const l=document.createElement("li");l.textContent=q.ans+" — "+(q.tag.startsWith("Déf")?q.q:q.fb);u.appendChild(l)});m.append(h,u)}
+  $("rp").classList.toggle("hide",!miss.length);
+}
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>start(b.dataset.m,+$("th").value));
+$("nx").onclick=next;
+$("rm").onclick=()=>{$("end").classList.add("hide");$("menu").classList.remove("hide")};
+$("rp").onclick=()=>start(cur.mode,cur.th,sh(miss.map(q=>({...q,opts:sh(q.opts)}))));
+document.addEventListener("keydown",e=>{
+  if($("game").classList.contains("hide"))return;
+  if(e.key==="Enter"&&done){e.preventDefault();next()}
+  const n=+e.key;if(n>=1&&n<=4&&!done&&$("ch").children[n-1])$("ch").children[n-1].click();
+});
+</script>
+</body>
+</html>
